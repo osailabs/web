@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Model 1 pretraining in progress animated loss convergence curve">
+  <defs>
+    <radialGradient id="m1bg" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#2563eb" stop-opacity="0.28"/>
+      <stop offset="65%" stop-color="#1e3a8a" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="m1line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60a5fa"/>
+      <stop offset="60%" stop-color="#93c5fd"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="m1area" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="m1glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <style>
+      .curve-draw, .curve-glow {
+        stroke-dasharray: 560;
+        stroke-dashoffset: 560;
+        animation: drawLoss 7s ease-in-out infinite;
+      }
+      .live-dot {
+        transform-origin: 76px 56px;
+        animation: pulseDot 2.2s ease-in-out infinite;
+      }
+      .lead-dot {
+        animation: pulseLead 2.2s ease-in-out infinite;
+      }
+      .tok-stream {
+        stroke-dasharray: 16 14 8 18 24 12;
+        animation: streamTok 5s linear infinite;
+      }
+      .tok-stream-2 {
+        stroke-dasharray: 10 18 20 12 6 16;
+        animation: streamTok 7s linear infinite;
+      }
+      @keyframes drawLoss {
+        0% { stroke-dashoffset: 540; opacity: 0.7; }
+        68% { stroke-dashoffset: 0; opacity: 1; }
+        88% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: 0; opacity: 0.25; }
+      }
+      @keyframes pulseDot {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.35; transform: scale(0.8); }
+      }
+      @keyframes pulseLead {
+        0%, 100% { opacity: 0.95; }
+        50% { opacity: 0.45; }
+      }
+      @keyframes streamTok {
+        from { stroke-dashoffset: 0; }
+        to { stroke-dashoffset: -176; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .curve-draw, .curve-glow { animation-duration: 18s; }
+        .live-dot, .lead-dot { animation-duration: 5s; }
+        .tok-stream { animation-duration: 14s; }
+        .tok-stream-2 { animation-duration: 18s; }
+      }
+    </style>
+  </defs>
+
+  <rect width="640" height="400" fill="#050812"/>
+  <rect width="640" height="400" fill="url(#m1bg)"/>
+
+  <rect x="34" y="28" width="572" height="344" rx="14" fill="#070d1d" fill-opacity="0.7" stroke="#3b82f6" stroke-opacity="0.22" stroke-width="1.2"/>
+
+  <circle class="live-dot" cx="76" cy="56" r="5" fill="#60a5fa" filter="url(#m1glow)"/>
+  <text x="92" y="60" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" letter-spacing="1.8" font-weight="600">PRETRAINING</text>
+  <rect x="470" y="42" width="110" height="26" rx="13" fill="#1e3a8a" fill-opacity="0.35" stroke="#60a5fa" stroke-opacity="0.45"/>
+  <text x="525" y="59" text-anchor="middle" fill="#bfdbfe" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.2">IN PROGRESS</text>
+
+  <g stroke="#60a5fa" stroke-opacity="0.11" stroke-width="1">
+    <path d="M72 96H572M72 146H572M72 196H572M72 246H572M72 296H572"/>
+    <path d="M72 96V296M155 96V296M238 96V296M322 96V296M405 96V296M488 96V296M572 96V296"/>
+  </g>
+
+  <text x="72" y="88" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">LOSS</text>
+  <text x="572" y="314" text-anchor="end" fill="#64748b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1">STEPS</text>
+
+  <path d="M74 114 C132 122, 162 184, 224 214 C286 244, 344 252, 412 266 C474 278, 520 282, 566 286 L566 296 L74 296 Z" fill="url(#m1area)"/>
+  <path d="M74 114 C132 122, 162 184, 224 214 C286 244, 344 252, 412 266 C474 278, 520 282, 566 286" fill="none" stroke="#3b82f6" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+
+  <path class="curve-glow" d="M74 114 C132 122, 162 184, 224 214 C286 244, 344 252, 412 266 C474 278, 520 282, 566 286" fill="none" stroke="#3b82f6" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" filter="url(#m1glow)"/>
+  <path class="curve-draw" d="M74 114 C132 122, 162 184, 224 214 C286 244, 344 252, 412 266 C474 278, 520 282, 566 286" fill="none" stroke="url(#m1line)" stroke-width="2.8" stroke-linecap="round"/>
+
+  <circle class="lead-dot" cx="566" cy="286" r="10" fill="#3b82f6" fill-opacity="0.32" filter="url(#m1glow)"/>
+  <circle class="lead-dot" cx="566" cy="286" r="4" fill="#ffffff"/>
+
+  <g stroke-linecap="round" fill="none">
+    <path class="tok-stream" d="M72 336 H572" stroke="#60a5fa" stroke-opacity="0.55" stroke-width="2.2"/>
+    <path class="tok-stream-2" d="M72 350 H572" stroke="#93c5fd" stroke-opacity="0.32" stroke-width="1.6"/>
+  </g>
+</svg>

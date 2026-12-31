@@ -1,437 +1,460 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OSAI Labs</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛰️</text></svg>">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>OSAI Labs | Frontier Open Source AI Lab</title>
+  <meta name="description" content="OSAI Labs is a Frontier Open Source AI Lab building open-weight models, auditable datasets, and open training and inference stacks." />
+  <meta name="theme-color" content="#03050a" />
 
-    html, body {
-      height: 100%;
-      background: #010110;
-      color: #f8fafc;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://osailabs.org/" />
+  <meta property="og:title" content="OSAI Labs | Intelligence belongs to everyone." />
+  <meta property="og:description" content="Frontier Open Source AI Lab building open-weight models, auditable datasets, and open training and inference stacks." />
+  <meta property="og:image" content="https://osailabs.org/assets/img/og-hero.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="OSAI Labs - Intelligence belongs to everyone." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@osailabs" />
+  <meta name="twitter:title" content="OSAI Labs | Intelligence belongs to everyone." />
+  <meta name="twitter:description" content="Frontier Open Source AI Lab building open-weight models, datasets, and training stacks." />
+  <meta name="twitter:image" content="https://osailabs.org/assets/img/og-hero.jpg?v=2" />
 
-    body {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      min-height: 100vh;
-      padding: 2.25rem 1.25rem 3.5rem;
-      text-align: center;
-    }
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png" />
 
-    .logo-wrap {
-      width: min(200px, 52vw);
-      height: min(200px, 52vw);
-      margin-bottom: 1.5rem;
-      border-radius: 18px;
-      overflow: hidden;
-      background: #010110;
-      animation: glow-pulse 4.5s ease-in-out infinite;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logo {
-      width: 115%;
-      height: 115%;
-      display: block;
-      margin: -7.5%;
-    }
-
-    @keyframes glow-pulse {
-      0%, 100% {
-        filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.3));
-      }
-      50% {
-        filter: drop-shadow(0 0 22px rgba(59, 130, 246, 0.55));
-      }
-    }
-
-    .logo path[stroke],
-    .logo g path {
-      animation: orbit-breathe 5s ease-in-out infinite alternate;
-    }
-
-    @keyframes orbit-breathe {
-      from { opacity: 0.85; }
-      to   { opacity: 1; }
-    }
-
-    .site-title {
-      font-size: clamp(1.75rem, 5vw, 2.35rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: #fff;
-      margin-bottom: 0.2rem;
-    }
-
-    .site-tagline {
-      font-size: clamp(0.85rem, 2.2vw, 1rem);
-      font-weight: 500;
-      color: #94a3b8;
-      letter-spacing: 0.02em;
-      margin-bottom: 1.75rem;
-    }
-
-    .about {
-      max-width: 36rem;
-      font-size: clamp(0.85rem, 2.1vw, 0.95rem);
-      font-weight: 400;
-      line-height: 1.65;
-      color: #94a3b8;
-      letter-spacing: 0.01em;
-      margin-bottom: 1.5rem;
-      text-align: left;
-    }
-
-    .about p + p {
-      margin-top: 0.9rem;
-    }
-
-    .about ul {
-      margin: 0.7rem 0 0.85rem 1.15rem;
-      padding: 0;
-    }
-
-    .about li {
-      margin: 0.28rem 0;
-    }
-
-    .puzzle {
-      max-width: 28rem;
-      font-size: clamp(0.78rem, 2vw, 0.88rem);
-      font-weight: 400;
-      line-height: 1.55;
-      color: #64748b;
-      letter-spacing: 0.01em;
-      margin-bottom: 1.75rem;
-      text-align: center;
-    }
-
-    .puzzle span {
-      display: block;
-      margin-top: 0.3rem;
-    }
-
-    #lock {
-      max-width: 20rem;
-      width: 100%;
-    }
-
-    .unlock-prompt {
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-bottom: 0.75rem;
-      letter-spacing: 0.02em;
-    }
-
-    .input-row {
-      display: flex;
-      gap: 0.5rem;
-      justify-content: center;
-    }
-
-    #answer {
-      flex: 1;
-      max-width: 10.5rem;
-      background: #0a1020;
-      border: 1px solid #1e293b;
-      border-radius: 6px;
-      padding: 0.5rem 0.8rem;
-      color: #e2e8f0;
-      font-size: 0.92rem;
-      font-family: inherit;
-      letter-spacing: 0.08em;
-      text-align: center;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    #answer:focus {
-      border-color: #3b82f6;
-    }
-
-    #answer::placeholder {
-      color: #475569;
-      letter-spacing: 0.15em;
-    }
-
-    #unlock-btn {
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #94a3b8;
-      border-radius: 6px;
-      padding: 0 0.85rem;
-      font-size: 1.05rem;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    #unlock-btn:hover {
-      background: #334155;
-      color: #e2e8f0;
-    }
-
-    .error {
-      margin-top: 0.65rem;
-      font-size: 0.78rem;
-      color: #f87171;
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-
-    .error.show {
-      opacity: 1;
-    }
-
-    #links {
-      display: none;
-      flex-direction: column;
-      gap: 0.7rem;
-      align-items: stretch;
-      margin-top: 0.4rem;
-      max-width: 20rem;
-      width: 100%;
-    }
-
-    #links.unlocked {
-      display: flex;
-      animation: fade-in 0.6s ease;
-    }
-
-    .penguin-hint {
-      font-size: 1.2rem;
-      line-height: 1;
-      margin-bottom: 0.1rem;
-      opacity: 0.85;
-      user-select: none;
-      text-align: center;
-    }
-
-    @keyframes fade-in {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .lab-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.6rem;
-      color: #94a3b8;
-      text-decoration: none;
-      font-size: 0.88rem;
-      letter-spacing: 0.01em;
-      padding: 0.45rem 0.85rem;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      transition: all 0.2s;
-    }
-
-    .lab-link:hover {
-      color: #e2e8f0;
-      border-color: #1e293b;
-      background: rgba(30, 41, 59, 0.4);
-    }
-
-    .lab-link svg,
-    .lab-link .emoji-icon {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-      opacity: 0.85;
-      font-size: 14px;
-      line-height: 1;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .lab-link:hover svg,
-    .lab-link:hover .emoji-icon {
-      opacity: 1;
-    }
-
-    .lab-link .link-label {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 0.08rem;
-      text-align: left;
-    }
-
-    .lab-link .link-title {
-      color: #e2e8f0;
-      font-size: 0.88rem;
-      font-weight: 500;
-    }
-
-    .lab-link .link-url {
-      color: #64748b;
-      font-size: 0.72rem;
-    }
-
-    .lab-link:hover .link-title {
-      color: #fff;
-    }
-
-    .lab-link:hover .link-url {
-      color: #94a3b8;
-    }
-  </style>
+  <link rel="preload" as="image" href="assets/img/hero-space-desktop.avif" type="image/avif" media="(min-width: 721px)" />
+  <link rel="preload" as="image" href="assets/img/hero-space-mobile.avif" type="image/avif" media="(max-width: 720px)" />
+  <link rel="preload" as="image" href="assets/img/hero-fg-desktop.avif" type="image/avif" media="(min-width: 721px)" />
+  <link rel="preload" as="image" href="assets/img/hero-fg-mobile.avif" type="image/avif" media="(max-width: 720px)" />
+  <link rel="stylesheet" href="assets/css/style.css?v=32" />
 </head>
 <body>
-  <!-- https://chat.rockylinux.org/osai/channels/lab -->
+  <a class="skip-link" href="#main-content">Skip to content</a>
 
-  <div class="logo-wrap"><svg class="logo" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-labelledby="title"><title id="title">OSAI Labs Emblem</title>
-<g transform="translate(-130 30) scale(1 1.025)"><defs><linearGradient id="ray0" gradientUnits="userSpaceOnUse" x1="825" y1="352" x2="956" y2="98"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.27" stop-color="#79b6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#d1f4ff" stop-opacity="1"/><stop offset="0.74" stop-color="#009aff" stop-opacity="0.94"/><stop offset="1" stop-color="#0048ff" stop-opacity="0"/></linearGradient>
-<linearGradient id="ray1" gradientUnits="userSpaceOnUse" x1="825" y1="352" x2="1004" y2="145"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.27" stop-color="#79b6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#d1f4ff" stop-opacity="1"/><stop offset="0.74" stop-color="#009aff" stop-opacity="0.94"/><stop offset="1" stop-color="#0048ff" stop-opacity="0"/></linearGradient>
-<linearGradient id="ray2" gradientUnits="userSpaceOnUse" x1="825" y1="352" x2="1025" y2="191"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.27" stop-color="#79b6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#d1f4ff" stop-opacity="1"/><stop offset="0.74" stop-color="#009aff" stop-opacity="0.94"/><stop offset="1" stop-color="#0048ff" stop-opacity="0"/></linearGradient>
-<linearGradient id="ray3" gradientUnits="userSpaceOnUse" x1="825" y1="352" x2="1037" y2="240"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.27" stop-color="#79b6ff" stop-opacity="1"/><stop offset="0.48" stop-color="#d1f4ff" stop-opacity="1"/><stop offset="0.74" stop-color="#009aff" stop-opacity="0.94"/><stop offset="1" stop-color="#0048ff" stop-opacity="0"/></linearGradient>
-<linearGradient id="thread" gradientUnits="userSpaceOnUse" x1="295" y1="211" x2="953" y2="618"><stop offset="0" stop-color="#008aff" stop-opacity="1"/><stop offset="0.2" stop-color="#0066ff" stop-opacity="1"/><stop offset="0.38" stop-color="#0a53ff" stop-opacity="1"/><stop offset="0.62" stop-color="#0059ff" stop-opacity="1"/><stop offset="0.82" stop-color="#139dff" stop-opacity="1"/><stop offset="1" stop-color="#187aff" stop-opacity="1"/></linearGradient>
-<linearGradient id="high" gradientUnits="userSpaceOnUse" x1="366" y1="153" x2="835" y2="730"><stop offset="0" stop-color="#319fff" stop-opacity="0.4"/><stop offset="0.12" stop-color="#80eaff" stop-opacity="1"/><stop offset="0.36" stop-color="#19aaff" stop-opacity="0.46"/><stop offset="0.55" stop-color="#0c5dff" stop-opacity="0.24"/><stop offset="0.79" stop-color="#70edff" stop-opacity="1"/><stop offset="1" stop-color="#50eaff" stop-opacity="0.8"/></linearGradient>
-<linearGradient id="spark" gradientUnits="userSpaceOnUse" x1="390" y1="144" x2="921" y2="628"><stop offset="0" stop-color="#007dff" stop-opacity="0.4"/><stop offset="0.14" stop-color="#e9ffff" stop-opacity="1"/><stop offset="0.35" stop-color="#1f7eff" stop-opacity="0.6"/><stop offset="0.53" stop-color="#89daff" stop-opacity="1"/><stop offset="0.85" stop-color="#ffffff" stop-opacity="1"/><stop offset="1" stop-color="#36aeff" stop-opacity="0.42"/></linearGradient>
-<radialGradient id="lower" gradientUnits="userSpaceOnUse" cx="788" cy="657" r="202"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.22" stop-color="#baf0ff" stop-opacity="0.86"/><stop offset="0.51" stop-color="#4aa9ff" stop-opacity="0.55"/><stop offset="1" stop-color="#0056ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="upper" gradientUnits="userSpaceOnUse" cx="457" cy="215" r="167"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.22" stop-color="#baf0ff" stop-opacity="0.86"/><stop offset="0.51" stop-color="#4aa9ff" stop-opacity="0.55"/><stop offset="1" stop-color="#0056ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="left" gradientUnits="userSpaceOnUse" cx="230" cy="508" r="125"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.22" stop-color="#baf0ff" stop-opacity="0.86"/><stop offset="0.51" stop-color="#4aa9ff" stop-opacity="0.55"/><stop offset="1" stop-color="#0056ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="edge" gradientUnits="userSpaceOnUse" cx="561" cy="805" r="132"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.22" stop-color="#baf0ff" stop-opacity="0.86"/><stop offset="0.51" stop-color="#4aa9ff" stop-opacity="0.55"/><stop offset="1" stop-color="#0056ff" stop-opacity="0"/></radialGradient>
-<radialGradient id="riser" gradientUnits="userSpaceOnUse" cx="825" cy="352" r="118"><stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.21" stop-color="#c4faff" stop-opacity="1"/><stop offset="0.63" stop-color="#70baff" stop-opacity="0.49"/><stop offset="1" stop-color="#296eff" stop-opacity="0"/></radialGradient>
-<path id="filaments" d="M815 337C921 132 779 46 575 127 475.36 158 364.49 266 364.61 389 365 749 1018 745 1030 409 1033 300 869 270 825 352 M815 337C889.06 137.58 755.79 50.63 537.46 145.21 433.64 183.04 335.7 291.94 336.37 407.45 338.11 761.92 994.07 761.34 1021.14 430.65 1029.74 322.38 880.67 282.99 825 352 M815 337C863.88 147.27 738.6 57.8 508.35 160.05 396.06 203.6 309.31 315.65 310.11 425.06 312.42 775.97 971.83 779.42 1012.64 452.99 1025.94 345.33 888.65 295.36 825 352 M815 337C844.31 159.21 724.89 67.11 486.15 172.69 362.61 221.29 285.01 337.98 286.49 443.49 290.71 792.18 950.3 797.5 1003.64 476.05 1021.33 368.32 893.21 307.26 825 352 M815 337C829.2 171.53 712.12 78.13 469.32 184.29 333.29 237.75 262.49 359.82 266.2 464.43 275.77 811.55 928.52 813.78 993.34 499.82 1015.65 390.84 894.63 318.84 825 352 M815 337C817.4 182.47 698.02 90.45 456.37 195.98 308.15 254.52 241.6 382.2 250.19 489.49 270.71 834.6 905.85 826.52 981.02 524.19 1008.67 412.35 893.19 330.17 825 352 M815 337C807.74 191.09 682.33 103.59 446.23 208.44 287.51 272.73 223.21 407.53 241.47 519.95 281.06 858.46 884.1 834.2 966.97 548.2 1000.43 432.02 889.27 340.94 825 352 M815 337C799.14 196.93 665.67 117.13 438.06 222.14 271.66 293.32 208.67 438.6 243.59 556.67 312.29 878.85 865.84 835.55 951.83 570.59 991.06 449.11 883.37 350.72 825 352 M815 337C791.06 200.64 649.38 131.19 431.6 237.22 258.93 316.94 199.48 477.04 257.28 597.96 360.12 891.85 851.29 831.31 935.93 590.6 980.29 464.16 876.43 359.61 825 352 M815 337C783.3 203.46 635.08 146.2 426.94 253.6 246.85 344.06 197.17 523.57 281.68 640.81 415.08 894.06 839.4 823.24 919.42 607.7 967.67 478.34 869.59 367.99 825 352 M815 337C775.72 205.95 623.12 162.02 424.4 271.13 235.69 374.56 202.99 575.61 315.14 682.64 470.21 886.82 829.03 812.56 902.18 621.54 953 491.34 863.32 376.06 825 352 M815 337C768.26 208.2 612.97 178.1 424.41 289.58 227.69 407.84 217.86 628.32 355.47 721.19 520.43 874.65 819.09 800.08 883.99 631.86 936.29 501.9 857.54 383.95 825 352 M815 337C761.13 210.36 604.13 193.51 426.85 308.57 225.4 442.94 240.89 677.45 399.56 753.79 562.51 860.19 808.5 787.11 865.06 638.66 918.07 509.46 851.87 391.62 825 352 M815 337C754.82 212.62 596.11 207 431.12 327.58 231.52 478.52 269.6 719.32 443.57 777.47 594.83 844.35 796.25 775.41 846.02 642.21 899.34 514.14 845.66 398.92 825 352 M815 337C749.44 214.99 588.55 217.62 436.53 345.75 246.85 512.51 301.29 750.58 483.27 791.05 616.93 827.94 781.93 765.16 827.21 643.09 880.96 516.76 839.01 405.56 825 352 M815 337C744.71 217.25 581.18 224.84 442.33 361.82 270 542.01 333.13 768.25 514.17 795.32 629.52 811.69 765.84 754.79 808.6 642.27 863.59 518.9 832.89 411.07 825 352 M815 337C740.47 219.05 574.14 228.86 447.67 374.91 297.9 564.02 362.53 771.82 534.24 791.22 633.79 795.45 748.27 743.08 789.88 640.45 847.38 521.32 827.99 415.19 825 352 M815 337C736.72 219.84 568.09 230.94 451.52 384.69 325.17 575.54 387.33 764.25 545.07 779.79 631.53 777.76 729.47 729.45 770.35 637.92 831.73 523.63 824.58 418.01 825 352 M815 337C733.41 219.5 563.58 232.3 453.61 391.39 347.76 576.58 406.03 749.05 548.87 762.58 624.84 757.92 710.16 713.86 750.52 634.33 816.72 525.29 822.58 419.77 825 352 M815 337C730.3 218.77 560.85 233.85 455.1 396.28 364.34 572.64 418.36 730.18 548.51 742.06 616.3 736.75 691.97 697.26 733.11 628.24 803.81 525.71 821.37 420.99 825 352 M815 337C727.23 218.24 559.93 236.17 457 400.45 374.76 568.42 424.47 710.67 546.24 720.26 607.87 715.16 676.23 680.47 720.11 618.88 794.04 524.5 820.47 422.06 825 352 M815 337C724.27 217.95 560.48 239.06 459.56 404.34 380.99 565.3 425.28 691.22 542.66 697.94 599.91 693.77 663.42 663.83 711.2 607.22 787.13 521.72 819.78 422.97 825 352 M815 337C721.49 217.88 562.11 242.22 462.95 408.34 385.31 564.19 421.78 672.2 538.12 675.66 592.58 673.19 653.89 647.58 705.71 594.51 782.61 517.5 819.3 423.64 825 352 M815 337C719 218 564.42 245.32 467.32 412.79 390 566 415 654 533 654 586 654 648 632 703 582 780 512 819 424 825 352"/><path id="focus" d="M815 337C921 132 779 46 575 127 475.36 158 364.49 266 364.61 389 365 749 1018 745 1030 409 1033 300 869 270 825 352"/></defs><g id="emblem" fill="none" stroke-linejoin="round" stroke-linecap="round"><use xlink:href="#filaments" stroke="#002eff" stroke-width="50.15" opacity="0.025"/>
-<use xlink:href="#filaments" stroke="#003dff" stroke-width="29.50" opacity="0.05"/>
-<use xlink:href="#filaments" stroke="#0642ff" stroke-width="14.75" opacity="0.12"/>
-<use xlink:href="#filaments" stroke="#0058ff" stroke-width="8.26" opacity="0.21"/>
-<use xlink:href="#filaments" stroke="#007aff" stroke-width="4.87" opacity="0.31"/>
-<use xlink:href="#filaments" stroke="url(#thread)" stroke-width="2.95" opacity="1"/>
-<use xlink:href="#filaments" stroke="url(#high)" stroke-width="2.01" opacity="1"/>
-<use xlink:href="#focus" stroke="#001fff" stroke-width="62.00" opacity="0.018"/>
-<use xlink:href="#focus" stroke="#0034ff" stroke-width="48.00" opacity="0.035"/>
-<use xlink:href="#focus" stroke="#003cff" stroke-width="36.00" opacity="0.06"/>
-<use xlink:href="#focus" stroke="#0044ff" stroke-width="26.00" opacity="0.11"/>
-<use xlink:href="#focus" stroke="#0058ff" stroke-width="18.00" opacity="0.14"/>
-<use xlink:href="#focus" stroke="#0070ff" stroke-width="12.00" opacity="0.21"/>
-<use xlink:href="#focus" stroke="#009aff" stroke-width="8.00" opacity="0.39"/>
-<use xlink:href="#focus" stroke="#5aafff" stroke-width="5.00" opacity="0.36"/>
-<use xlink:href="#focus" stroke="url(#spark)" stroke-width="3.50" opacity="1"/>
-<use xlink:href="#focus" stroke="url(#spark)" stroke-width="1.70" opacity="1"/>
-<use xlink:href="#focus" stroke="url(#upper)" stroke-width="36.00" opacity="0.048"/>
-<use xlink:href="#focus" stroke="url(#upper)" stroke-width="25.20" opacity="0.06"/>
-<use xlink:href="#focus" stroke="url(#upper)" stroke-width="18.00" opacity="0.09"/>
-<use xlink:href="#focus" stroke="url(#upper)" stroke-width="10.80" opacity="0.17"/>
-<use xlink:href="#focus" stroke="url(#upper)" stroke-width="6.84" opacity="0.26"/>
-<use xlink:href="#focus" stroke="url(#upper)" stroke-width="3.60" opacity="0.78"/>
-<use xlink:href="#focus" stroke="url(#lower)" stroke-width="36.00" opacity="0.048"/>
-<use xlink:href="#focus" stroke="url(#lower)" stroke-width="25.20" opacity="0.06"/>
-<use xlink:href="#focus" stroke="url(#lower)" stroke-width="18.00" opacity="0.09"/>
-<use xlink:href="#focus" stroke="url(#lower)" stroke-width="10.80" opacity="0.17"/>
-<use xlink:href="#focus" stroke="url(#lower)" stroke-width="6.84" opacity="0.26"/>
-<use xlink:href="#focus" stroke="url(#lower)" stroke-width="3.60" opacity="0.78"/>
-<use xlink:href="#filaments" stroke="url(#left)" stroke-width="29.50" opacity="0.048"/>
-<use xlink:href="#filaments" stroke="url(#left)" stroke-width="20.65" opacity="0.06"/>
-<use xlink:href="#filaments" stroke="url(#left)" stroke-width="14.75" opacity="0.09"/>
-<use xlink:href="#filaments" stroke="url(#left)" stroke-width="8.85" opacity="0.17"/>
-<use xlink:href="#filaments" stroke="url(#left)" stroke-width="5.61" opacity="0.26"/>
-<use xlink:href="#filaments" stroke="url(#left)" stroke-width="2.95" opacity="0.78"/>
-<use xlink:href="#filaments" stroke="url(#edge)" stroke-width="29.50" opacity="0.048"/>
-<use xlink:href="#filaments" stroke="url(#edge)" stroke-width="20.65" opacity="0.06"/>
-<use xlink:href="#filaments" stroke="url(#edge)" stroke-width="14.75" opacity="0.09"/>
-<use xlink:href="#filaments" stroke="url(#edge)" stroke-width="8.85" opacity="0.17"/>
-<use xlink:href="#filaments" stroke="url(#edge)" stroke-width="5.61" opacity="0.26"/>
-<use xlink:href="#filaments" stroke="url(#edge)" stroke-width="2.95" opacity="0.78"/>
-<use xlink:href="#filaments" stroke="url(#riser)" stroke-width="2.48" opacity="1"/>
-<path d="M825 352C850 252 997 205 956 98" stroke="url(#ray0)" stroke-width="2.85"/><path d="M825 352C864 252 995 243 1004 145" stroke="url(#ray1)" stroke-width="2.85"/><path d="M825 352C875 255 995 277 1025 191" stroke="url(#ray2)" stroke-width="2.85"/><path d="M825 352C883 258 1003 301 1037 240" stroke="url(#ray3)" stroke-width="2.85"/></g></g></svg></div>
+  <!-- Shared Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./" aria-label="OSAI Labs Home">
+        <img class="brand-emblem" src="assets/img/emblem.svg" alt="" width="30" height="30" />
+        <span>OSAI Labs</span>
+      </a>
 
-  <h1 class="site-title">OSAI Labs</h1>
-  <p class="site-tagline">Frontier Open Source AI Lab</p>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="products/">Products</a></li>
+          <li><a href="services/">Services</a></li>
+          <li><a href="news/">News</a></li>
+          <li><a href="about/">About</a></li>
+          <li><a href="team/">Team</a></li>
+          <li><a href="careers/">Careers</a></li>
+        </ul>
+      </nav>
 
-  <div class="about">
-    <p>On December 13, 2026, a group of people who had been coordinating in the OSAI Defense Signal channels decided the best defense was also a good offense: build the thing we wanted to protect.</p>
-    <p>We are a collective of engineers, researchers, and operators who pool skills and compute to ship:</p>
-    <ul>
-      <li>Open-weight models</li>
-      <li>Datasets with clear, auditable provenance</li>
-      <li>Fully open training and inference stacks</li>
-    </ul>
-    <p>No black boxes. No proprietary lock-in. Just reproducible work that anyone can inspect, fork, and improve.</p>
-    <p>If you have expertise, GPUs, data, or just the will to help keep frontier AI open… You’re invited!</p>
-    <p>How willing are you? We are waiting... Find us!</p>
-  </div>
+      <div class="nav-actions">
+        <a class="nav-icon-btn" href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on X"><svg class="brand-icon" width="15" height="15" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-x" /></svg></a>
+        <a class="nav-pill" href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" width="15" height="15" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span><span aria-hidden="true">↗</span></a>
+      </div>
 
-  <p class="puzzle">
-    Seek the rocky path where open minds converse.
-    <span>The laboratory channel awaits those who find it.</span>
-  </p>
-
-  <div id="lock">
-    <p class="unlock-prompt">Enter the first word of the path</p>
-    <div class="input-row">
-      <input type="text" id="answer" placeholder="······" maxlength="12" autocomplete="off" spellcheck="false" aria-label="Unlock key">
-      <button id="unlock-btn" type="button" aria-label="Unlock">→</button>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
     </div>
-    <p id="error" class="error">Not quite!</p>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="./" aria-current="page">Home <span aria-hidden="true">→</span></a>
+    <a href="products/">Products <span aria-hidden="true">→</span></a>
+    <a href="services/">Services <span aria-hidden="true">→</span></a>
+    <a href="news/">News <span aria-hidden="true">→</span></a>
+    <a href="about/">About <span aria-hidden="true">→</span></a>
+    <a href="team/">Team <span aria-hidden="true">→</span></a>
+    <a href="careers/">Careers <span aria-hidden="true">→</span></a>
+    <div class="mobile-drawer-socials">
+      <a href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span></a>
+      <a href="https://huggingface.co/OSAILABS" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on Hugging Face"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-hf" /></svg><span>OSAI Labs</span></a>
+      <a href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on X (@osailabs)"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-x" /></svg><span>@osailabs</span></a>
+    </div>
   </div>
 
-  <div id="links">
-    <p class="penguin-hint" aria-hidden="true">🐧</p>
-    <a class="lab-link" href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-        <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
-      </svg>
-      <span class="link-label">
-        <span class="link-title">GitHub</span>
-        <span class="link-url">github.com/osailabs</span>
-      </span>
-    </a>
-    <a class="lab-link" href="https://huggingface.co/OSAILABS" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8z"/>
-        <circle cx="9" cy="10" r="1.3"/>
-        <circle cx="15" cy="10" r="1.3"/>
-        <path d="M8.5 14.5c.8 1.2 2 2 3.5 2s2.7-.8 3.5-2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-      </svg>
-      <span class="link-label">
-        <span class="link-title">Hugging Face</span>
-        <span class="link-url">huggingface.co/OSAILABS</span>
-      </span>
-    </a>
-  </div>
+  <main id="main-content">
+    <!-- Space Hero -->
+    <section class="hero" aria-label="Introduction">
+      <!-- Layer 1: Deep space sky & stars + slow glowing comets -->
+      <div class="hero-space" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/hero-space-mobile.avif" type="image/avif" />
+          <source media="(max-width: 720px)" srcset="assets/img/hero-space-mobile.webp" type="image/webp" />
+          <source media="(max-width: 720px)" srcset="assets/img/hero-space-mobile.jpg" type="image/jpeg" />
+          <source srcset="assets/img/hero-space-desktop.avif" type="image/avif" />
+          <source srcset="assets/img/hero-space-desktop.webp" type="image/webp" />
+          <img class="hero-bg-img" src="assets/img/hero-space-desktop.jpg" alt="" width="2560" height="1440" decoding="async" fetchpriority="high" />
+        </picture>
+        <canvas id="hero-comets" class="hero-comets" aria-hidden="true"></canvas>
+      </div>
 
-  <script>
-    const input = document.getElementById('answer');
-    const btn = document.getElementById('unlock-btn');
-    const lock = document.getElementById('lock');
-    const links = document.getElementById('links');
-    const error = document.getElementById('error');
+      <!-- Layer 2: Transparent Earth planet & glowing atmospheric horizon -->
+      <div class="hero-earth" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/hero-earth-mobile.avif" type="image/avif" />
+          <source media="(max-width: 720px)" srcset="assets/img/hero-earth-mobile.webp" type="image/webp" />
+          <source srcset="assets/img/hero-earth-desktop.avif" type="image/avif" />
+          <source srcset="assets/img/hero-earth-desktop.webp" type="image/webp" />
+          <img class="hero-bg-img" src="assets/img/hero-earth-desktop.webp" alt="" width="2560" height="1440" decoding="async" />
+        </picture>
+      </div>
 
-    function tryUnlock() {
-      const val = (input.value || '').trim().toLowerCase();
-      if (val === 'rocky') {
-        lock.style.display = 'none';
-        links.classList.add('unlocked');
-        error.classList.remove('show');
-      } else {
-        error.classList.add('show');
-        input.focus();
-        input.select();
-        setTimeout(() => error.classList.remove('show'), 1800);
-      }
-    }
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            Intelligence<br />
+            belongs to<br />
+            <span class="accent-word">everyone.</span>
+          </h1>
+          <p class="hero-subtitle">
+            Frontier Open Source AI Lab building open-weight models.
+          </p>
+          <div class="hero-cta">
+            <a class="btn-primary" href="products/">
+              <span>Explore products</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn-secondary" href="about/">
+              <span>Our mission</span>
+            </a>
+          </div>
+        </div>
 
-    btn.addEventListener('click', tryUnlock);
-    input.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') tryUnlock();
-    });
-  </script>
+        <div class="hero-visual">
+          <canvas
+            id="hero-canvas"
+            role="img"
+            aria-label="Animated glowing blue neural network morphing into a twisting three-dimensional Möbius ribbon"
+          ></canvas>
+        </div>
+      </div>
+
+      <!-- Layer 3 (Top): Transparent foreground cutout of astronaut + lunar rock ground -->
+      <div class="hero-fg" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 720px)" srcset="assets/img/hero-fg-mobile.avif" type="image/avif" />
+          <source media="(max-width: 720px)" srcset="assets/img/hero-fg-mobile.webp" type="image/webp" />
+          <source srcset="assets/img/hero-fg-desktop.avif" type="image/avif" />
+          <img
+            class="hero-fg-img"
+            src="assets/img/hero-fg-desktop.webp"
+            alt=""
+            width="2560"
+            height="1440"
+            decoding="async"
+            fetchpriority="high"
+          />
+        </picture>
+      </div>
+
+      <div class="hero-bottom-bar">
+        <div class="container hero-bottom-inner">
+          <a class="scroll-cue" href="#what-we-ship">
+            <span class="scroll-cue-icon" aria-hidden="true">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19" />
+                <polyline points="19 12 12 19 5 12" />
+              </svg>
+            </span>
+            <span>Scroll to explore</span>
+          </a>
+
+          <div class="canvas-controls">
+            <button id="hero-replay" class="canvas-ctrl-btn" type="button" aria-label="Replay animation" title="Replay animation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+            </button>
+            <button id="hero-pause" class="canvas-ctrl-btn" type="button" aria-pressed="false" aria-label="Pause animation" title="Pause animation">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <rect x="6" y="5" width="4" height="14" rx="1" />
+                <rect x="14" y="5" width="4" height="14" rx="1" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Ship -->
+    <section id="what-we-ship" class="section section-bordered">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">What We Ship</span>
+            <h2 class="section-title">Open weights and the code behind them.</h2>
+            <p class="section-desc">
+              Open weights are a kind of freedom. You can run them, study them, fine-tune them, and own what you build. We release frontier-level models together with the full training and inference stack behind them, so anyone can reproduce our work and push it further.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9" />
+                <path d="M12 3a14.5 14.5 0 0 0 0 18 14.5 14.5 0 0 0 0-18" />
+                <path d="M3 12h18" />
+              </svg>
+            </div>
+            <h3 class="card-title">Open-Weight Models</h3>
+            <p class="card-text">
+              Weights you can download, inspect, fine-tune, and run on your own hardware without asking anyone for access.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <ellipse cx="12" cy="5" rx="9" ry="3" />
+                <path d="M3 5v14a9 3 0 0 0 18 0V5" />
+                <path d="M3 12a9 3 0 0 0 18 0" />
+              </svg>
+            </div>
+            <h3 class="card-title">Auditable Datasets</h3>
+            <p class="card-text">
+              Training corpora with clear provenance from raw source to token stream, so you can see what went into a model.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 18 22 12 16 6" />
+                <polyline points="8 6 2 12 8 18" />
+                <line x1="14" y1="4" x2="10" y2="20" />
+              </svg>
+            </div>
+            <h3 class="card-title">Training &amp; Inference Stacks</h3>
+            <p class="card-text">
+              Fast systems code written in Zig, CUDA/PTX, and C/C++ so every GPU cycle goes into actual math.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Open-Source Projects -->
+    <section class="section section-bordered">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Open-Source Stack</span>
+            <h2 class="section-title">What we are building.</h2>
+            <p class="section-desc">
+              Working code on real hardware. No vaporware.
+            </p>
+          </div>
+          <a class="text-link" href="products/">
+            <span>View all products</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <div class="grid-2">
+          <article class="card stack-card">
+            <div>
+              <div class="stack-card-top">
+                <h3 class="card-title">Zeller</h3>
+                <span class="tag">Training Engine</span>
+              </div>
+              <p class="card-text">
+                Transformer training engine in Zig with native BF16, FP8, and FP4 kernels for NVIDIA Hopper, Blackwell, and Tenstorrent, plus upfront GPU memory planning.
+              </p>
+            </div>
+            <div class="stack-card-footer">
+              <span>No Python</span>
+              <a class="text-link" href="https://github.com/osailabs/Zeller" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span></a>
+            </div>
+          </article>
+
+          <article class="card stack-card">
+            <div>
+              <div class="stack-card-top">
+                <h3 class="card-title">ReiShI</h3>
+                <span class="tag">RSI Harness</span>
+              </div>
+              <p class="card-text">
+                Autonomous recursive self-improvement (RSI) training research harness for running structured experiments and evaluating changes automatically.
+              </p>
+            </div>
+            <div class="stack-card-footer">
+              <span>Research Harness</span>
+              <a class="text-link" href="https://github.com/osailabs/ReiShI" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span></a>
+            </div>
+          </article>
+
+          <article class="card stack-card">
+            <div>
+              <div class="stack-card-top">
+                <h3 class="card-title">Event Horizon</h3>
+                <span class="tag">Computer Use</span>
+              </div>
+              <p class="card-text">
+                Local-first, cross-platform computer-use runtime in C and C++, paired with SIAN (our 3 MB CPU vision encoder) for low-latency desktop control.
+              </p>
+            </div>
+            <div class="stack-card-footer">
+              <span>Local-First Runtime</span>
+              <a class="text-link" href="https://github.com/osailabs/event-horizon" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span></a>
+            </div>
+          </article>
+
+          <article class="card stack-card">
+            <div>
+              <div class="stack-card-top">
+                <h3 class="card-title">Model 1</h3>
+                <span class="tag tag-accent"><span class="status-dot"></span> In Training</span>
+              </div>
+              <p class="card-text">
+                Our first open-weight model, currently in training on our own stack. Weights and training details are coming soon.
+              </p>
+            </div>
+            <div class="stack-card-footer">
+              <span>Coming Soon</span>
+              <a class="text-link" href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-x" /></svg><span>Follow status on X</span></a>
+            </div>
+          </article>
+        </div>
+
+        <div class="services-teaser">
+          <div class="services-teaser-text">
+            <h3 class="services-teaser-title">Services and AI Infrastructure</h3>
+            <p>Upcoming hosted inference, chat, agents, and IDE, plus commercial licensing and turnkey AI infrastructure through OSSI Labs.</p>
+          </div>
+          <a class="text-link" href="services/">Explore Services <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Band -->
+    <!-- Latest News Teaser -->
+    <section id="latest-news" class="section section-bordered">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Latest News</span>
+            <h2 class="section-title">From the lab</h2>
+            <p class="section-desc">
+              Recent open-source releases and what we are planning next.
+            </p>
+          </div>
+          <a class="section-link" href="news/">All news →</a>
+        </div>
+
+        <div class="news-teaser-grid">
+          <article class="card news-teaser-card">
+            <div class="news-meta">
+              <span class="news-date">Upcoming</span>
+              <span class="tag tag-accent">Infrastructure</span>
+            </div>
+            <h3>Proposed 1.5 MW data center lease in Gillette, Wyoming</h3>
+            <p>
+              We have proposed a 1.5 MW data center lease in Gillette, Wyoming, and plan to fit it out with 1,000 GPUs for Model 1 pretraining and continued pretraining on frontier-level open models.
+            </p>
+            <a class="card-link" href="news/">Read more →</a>
+          </article>
+
+          <article class="card news-teaser-card">
+            <div class="news-meta">
+              <time class="news-date" datetime="2026-12-28">Dec 28, 2026</time>
+              <span class="tag">Release</span>
+            </div>
+            <h3>Event Horizon announced</h3>
+            <p>
+              Local-first, cross-platform computer-use runtime written in C and C++ for low-latency desktop control.
+            </p>
+            <a class="card-link" href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-x" /></svg><span>Read @osailabs post...</span></a>
+          </article>
+
+          <article class="card news-teaser-card">
+            <div class="news-meta">
+              <time class="news-date" datetime="2026-12-28">Dec 28, 2026</time>
+              <span class="tag">Open Source</span>
+            </div>
+            <h3>Zeller and ReiShI released open source</h3>
+            <p>
+              Published our Zig transformer training engine with native CUDA/PTX kernels alongside our autonomous RSI research harness.
+            </p>
+            <a class="card-link" href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-x" /></svg><span>Read @osailabs post...</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-band">
+          <span class="eyebrow">The Next Frontier</span>
+          <h2>Efficiency is the next Frontier.</h2>
+          <p>
+            We started on one rig and pooled our way here. <a href="about/#our-story">Read our story</a> or jump into our repositories.
+          </p>
+          <div class="hero-cta">
+            <a class="btn-primary" href="about/">
+              <span>Read our mission</span>
+              <span aria-hidden="true">→</span>
+            </a>
+            <a class="btn-secondary" href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-github" /></svg> <span>Browse GitHub</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="./">
+            <img class="brand-emblem" src="assets/img/emblem.svg" alt="" width="28" height="28" />
+            <span>OSAI Labs</span>
+          </a>
+          <p class="footer-tagline">
+            Frontier Open Source AI Lab. For-profit, building open weights, datasets, and training stacks.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="./">Home</a>
+          <a href="products/">Products</a>
+          <a href="services/">Services</a>
+          <a href="news/">News</a>
+          <a href="about/">About</a>
+          <a href="team/">Team</a>
+          <a href="careers/">Careers</a>
+          <a href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span></a>
+          <a href="https://huggingface.co/OSAILABS" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on Hugging Face"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-hf" /></svg><span>OSAI Labs</span></a>
+          <a href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on X (@osailabs)"><svg class="brand-icon" aria-hidden="true"><use href="assets/img/icons.svg?v=32#icon-x" /></svg><span>@osailabs</span></a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026–2027 OSAI Labs.</span>
+        <span>Follow the 🐇</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=32" defer></script>
+  <script src="assets/js/hero-canvas.js?v=32" defer></script>
+  <script src="assets/js/footer-grid.js?v=32" defer></script>
 </body>
 </html>

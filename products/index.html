@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Products | OSAI Labs</title>
+  <meta name="description" content="Open-source tools and models from OSAI Labs: Zeller, ReiShI, Event Horizon, and Model 1." />
+  <meta name="theme-color" content="#03050a" />
+
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://osailabs.org/products/" />
+  <meta property="og:title" content="Products | OSAI Labs" />
+  <meta property="og:description" content="Open-source tools and models from OSAI Labs: Zeller, ReiShI, Event Horizon, and Model 1." />
+  <meta property="og:image" content="https://osailabs.org/assets/img/og-hero.jpg?v=2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="OSAI Labs - Intelligence belongs to everyone." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@osailabs" />
+  <meta name="twitter:title" content="Products | OSAI Labs" />
+  <meta name="twitter:description" content="Open-source tools and models from OSAI Labs: Zeller, ReiShI, Event Horizon, and Model 1." />
+  <meta name="twitter:image" content="https://osailabs.org/assets/img/og-hero.jpg?v=2" />
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon.png" />
+
+  <link rel="stylesheet" href="../assets/css/style.css?v=32" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <!-- Shared Navigation -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../" aria-label="OSAI Labs Home">
+        <img class="brand-emblem" src="../assets/img/emblem.svg" alt="" width="30" height="30" />
+        <span>OSAI Labs</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="../products/" aria-current="page">Products</a></li>
+          <li><a href="../services/">Services</a></li>
+          <li><a href="../news/">News</a></li>
+          <li><a href="../about/">About</a></li>
+          <li><a href="../team/">Team</a></li>
+          <li><a href="../careers/">Careers</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a class="nav-icon-btn" href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on X"><svg class="brand-icon" width="15" height="15" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-x" /></svg></a>
+        <a class="nav-pill" href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" width="15" height="15" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span><span aria-hidden="true">↗</span></a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7" />
+          <line x1="4" y1="12" x2="20" y2="12" />
+          <line x1="4" y1="17" x2="20" y2="17" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+    <a href="../">Home <span aria-hidden="true">→</span></a>
+    <a href="../products/" aria-current="page">Products <span aria-hidden="true">→</span></a>
+    <a href="../services/">Services <span aria-hidden="true">→</span></a>
+    <a href="../news/">News <span aria-hidden="true">→</span></a>
+    <a href="../about/">About <span aria-hidden="true">→</span></a>
+    <a href="../team/">Team <span aria-hidden="true">→</span></a>
+    <a href="../careers/">Careers <span aria-hidden="true">→</span></a>
+    <div class="mobile-drawer-socials">
+      <a href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span></a>
+      <a href="https://huggingface.co/OSAILABS" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on Hugging Face"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-hf" /></svg><span>OSAI Labs</span></a>
+      <a href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on X (@osailabs)"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-x" /></svg><span>@osailabs</span></a>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <span class="eyebrow">Open-Source Stack</span>
+        <h1 class="page-title">Built close to the metal.</h1>
+        <p class="page-lead">
+          Training engines, research harnesses, local runtimes, and open-weight models. Everything we ship is open on GitHub.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container product-list">
+        <!-- Zeller -->
+        <article class="product-card" id="zeller">
+          <div class="product-art">
+            <img src="../assets/img/prod-zeller.svg" alt="Diagram of Zeller GPU memory planning and Zig PTX kernels" width="640" height="400" loading="lazy" />
+          </div>
+          <div>
+            <div class="product-header">
+              <h2 class="product-name">Zeller</h2>
+              <span class="tag">Training Engine</span>
+            </div>
+            <p class="product-tagline">Lightspeed transformer training.</p>
+            <p class="product-desc">
+              A transformer training engine written in Zig with native CUDA/PTX kernels, Tenstorrent support, and no Python in the training loop. It plans GPU memory layout before the first step so runs stay fast and predictable.
+            </p>
+            <ul class="spec-list">
+              <li>BF16, FP8, and FP4 training with custom CUDA/PTX kernels</li>
+              <li>Deterministic GPU memory planning before step zero</li>
+              <li>Runs on NVIDIA Hopper (H100/H200), Blackwell (B200/RTX 50), and Tenstorrent</li>
+              <li>Optional token-batch prefetch loader</li>
+            </ul>
+            <a class="btn-primary" href="https://github.com/osailabs/Zeller" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-github" /></svg> <span>View on GitHub</span>
+              <span aria-hidden="true"></span></a>
+          </div>
+        </article>
+
+        <!-- ReiShI -->
+        <article class="product-card" id="reishi">
+          <div class="product-art">
+            <img src="../assets/img/prod-reishi.svg" alt="Diagram of ReiShI recursive self-improvement training loop" width="640" height="400" loading="lazy" />
+          </div>
+          <div>
+            <div class="product-header">
+              <h2 class="product-name">ReiShI</h2>
+              <span class="tag">RSI Research Harness</span>
+            </div>
+            <p class="product-tagline">Autonomous recursive self-improvement research.</p>
+            <p class="product-desc">
+              A training research harness for autonomous recursive self-improvement (RSI). Built to propose changes, run experiments, evaluate results, and iterate without babysitting every run.
+            </p>
+            <ul class="spec-list">
+              <li>Autonomous experiment scheduling and hypothesis testing</li>
+              <li>Repeatable evaluation loops for open training research</li>
+              <li>Pairs cleanly with low-level open training stacks</li>
+            </ul>
+            <a class="btn-primary" href="https://github.com/osailabs/ReiShI" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-github" /></svg> <span>View on GitHub</span>
+              <span aria-hidden="true"></span></a>
+          </div>
+        </article>
+
+        <!-- SIAN -->
+        <article class="product-card" id="sian">
+          <div class="product-art">
+            <img src="../assets/img/prod-sian.svg" alt="SIAN 16x9 dirty-tile screen perception and attention logo mark" width="640" height="400" loading="lazy" />
+          </div>
+          <div>
+            <div class="product-header">
+              <h2 class="product-name">SIAN</h2>
+              <span class="tag">Vision · Apache 2.0</span>
+            </div>
+            <p class="product-tagline">Simple Image Attention Network for real-time CPU screen perception.</p>
+            <p class="product-desc">
+              A 2.3 to 4.3 MB INT8 FFN-free vision encoder trained with EMA-free LeJEPA and SIGReg, built for sub-10 ms local screen perception inside Event Horizon with zero ML framework overhead.
+            </p>
+            <ul class="spec-list">
+              <li>5.7 ms CPU fast-exit inference (<code>sian-rt</code>)</li>
+              <li>Exact 16x9 dirty-tile caching aligned 1-to-1 with OS screen dirty masks</li>
+              <li>Matryoshka depth exits and dual-scale global plus cursor ROI perception</li>
+              <li>Open Apache 2.0 weights, whitepaper, and ablations on Hugging Face and GitHub</li>
+            </ul>
+            <div class="hero-cta">
+              <a class="btn-primary" href="https://huggingface.co/OSAILABS/SIAN" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-hf" /></svg> <span>Weights on Hugging Face</span>
+                <span aria-hidden="true"></span></a>
+              <a class="btn-secondary" href="https://github.com/osailabs/SIAN" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-github" /></svg> <span>GitHub</span></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Event Horizon -->
+        <article class="product-card" id="event-horizon">
+          <div class="product-art">
+            <img src="../assets/img/prod-event-horizon.svg?v=32" alt="Graphic representing Event Horizon low-latency desktop runtime" width="640" height="400" loading="lazy" />
+          </div>
+          <div>
+            <div class="product-header">
+              <h2 class="product-name">Event Horizon</h2>
+              <span class="tag">Computer Use</span>
+            </div>
+            <p class="product-tagline">Controlling your PC at the speed of thought.</p>
+            <p class="product-desc">
+              A local-first, cross-platform computer-use runtime written in C and C++. It gives open AI agents fast desktop control with minimal system overhead.
+            </p>
+            <ul class="spec-list">
+              <li>Native C and C++ core built for low latency</li>
+              <li>Runs locally so desktop interactions stay fast and private</li>
+              <li>Cross-platform foundation for open-weight agents</li>
+            </ul>
+            <a class="btn-primary" href="https://github.com/osailabs/event-horizon" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-github" /></svg> <span>View on GitHub</span>
+              <span aria-hidden="true"></span></a>
+          </div>
+        </article>
+
+        <!-- Model 1 -->
+        <article class="product-card" id="model-1">
+          <div class="product-art">
+            <img src="../assets/img/prod-model1.svg?v=6" alt="Animated graphic showing Model 1 pretraining loss curve in progress" width="640" height="400" />
+          </div>
+          <div>
+            <div class="product-header">
+              <h2 class="product-name">Model 1</h2>
+              <span class="tag tag-accent"><span class="status-dot"></span> In Training · Coming Soon</span>
+            </div>
+            <p class="product-tagline">Our first open-weight model.</p>
+            <p class="product-desc">
+              Model 1 is in active training on our open stack. When it is ready, we will release the weights publicly along with clear provenance for the data behind it.
+            </p>
+            <ul class="spec-list">
+              <li>Open weights released publicly upon completion</li>
+              <li>Trained on curated datasets with auditable provenance</li>
+              <li>Regular <code>MODEL 1 STATUS</code> updates posted on X</li>
+            </ul>
+            <a class="btn-secondary" href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-x" /></svg> <span>Follow Model 1 status on X</span>
+              <span aria-hidden="true"></span></a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a class="brand" href="../">
+            <img class="brand-emblem" src="../assets/img/emblem.svg" alt="" width="28" height="28" />
+            <span>OSAI Labs</span>
+          </a>
+          <p class="footer-tagline">
+            Frontier Open Source AI Lab. For-profit, building open weights, datasets, and training stacks.
+          </p>
+        </div>
+
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="../">Home</a>
+          <a href="../products/">Products</a>
+          <a href="../services/">Services</a>
+          <a href="../news/">News</a>
+          <a href="../about/">About</a>
+          <a href="../team/">Team</a>
+          <a href="../careers/">Careers</a>
+          <a href="https://github.com/osailabs" target="_blank" rel="noopener noreferrer"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-github" /></svg><span>GitHub</span></a>
+          <a href="https://huggingface.co/OSAILABS" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on Hugging Face"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-hf" /></svg><span>OSAI Labs</span></a>
+          <a href="https://x.com/osailabs" target="_blank" rel="noopener noreferrer" aria-label="OSAI Labs on X (@osailabs)"><svg class="brand-icon" aria-hidden="true"><use href="../assets/img/icons.svg?v=32#icon-x" /></svg><span>@osailabs</span></a>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026–2027 OSAI Labs.</span>
+        <span>Follow the 🐇</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/main.js?v=32" defer></script>
+  <script src="../assets/js/footer-grid.js?v=32" defer></script>
+</body>
+</html>

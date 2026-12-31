@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="Zeller glowing orange Z and mushroom cap logo mark">
+  <defs>
+    <radialGradient id="zg" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#f97316" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#c2410c" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#03050a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="zcap" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fff7ed" stop-opacity="0.88"/>
+      <stop offset="45%" stop-color="#fb923c" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.12"/>
+    </linearGradient>
+    <linearGradient id="zstroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffedd5"/>
+      <stop offset="45%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#ea580c"/>
+    </linearGradient>
+    <linearGradient id="zwave" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#ea580c" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#fdba74" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ea580c" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#05070e"/>
+  <rect width="640" height="400" fill="url(#zg)"/>
+  <!-- Subtle background grid -->
+  <g stroke="#fb923c" stroke-opacity="0.07" stroke-width="1">
+    <path d="M80 40V360M160 40V360M240 40V360M320 40V360M400 40V360M480 40V360M560 40V360"/>
+    <path d="M40 100H600M40 180H600M40 260H600M40 340H600"/>
+  </g>
+  <!-- Bottom glowing orange wireframe wave -->
+  <g fill="none" stroke="url(#zwave)">
+    <path d="M20 330 Q180 285, 320 338 T620 315" stroke-width="2"/>
+    <path d="M20 346 Q180 302, 320 352 T620 330" stroke-width="1.2" stroke-opacity="0.65"/>
+    <path d="M20 362 Q180 320, 320 366 T620 345" stroke-width="0.9" stroke-opacity="0.4"/>
+  </g>
+  <!-- Translucent glowing glass mushroom cap crowning the Z -->
+  <path d="M202 152 C202 82, 438 82, 438 152 C438 164, 385 170, 320 170 C255 170, 202 164, 202 152 Z" fill="url(#zcap)" stroke="#fdba74" stroke-width="2.4"/>
+  <path d="M236 122 C268 98, 355 96, 396 120" fill="none" stroke="#ffffff" stroke-opacity="0.72" stroke-width="2.2" stroke-linecap="round"/>
+  <ellipse cx="320" cy="154" rx="116" ry="12" fill="none" stroke="#fb923c" stroke-width="1.8" stroke-opacity="0.85"/>
+  <!-- Glowing orange Z stem -->
+  <path d="M232 162 H408 L292 260 H402 V286 H234 L350 188 H232 Z" fill="#ea580c" fill-opacity="0.28" stroke="url(#zstroke)" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M242 168 H392 L276 266 H394" fill="none" stroke="#fff7ed" stroke-opacity="0.6" stroke-width="1.2" stroke-linejoin="round"/>
+</svg>

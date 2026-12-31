@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-label="ReiShI glowing cyan and violet layered mushroom swirl logo mark">
+  <defs>
+    <radialGradient id="rg" cx="50%" cy="46%" r="55%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#3b82f6" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#03050a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rmush" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="52%" stop-color="#60a5fa"/>
+      <stop offset="100%" stop-color="#c084fc"/>
+    </linearGradient>
+    <linearGradient id="rwave" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#a855f7" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="400" fill="#050812"/>
+  <rect width="640" height="400" fill="url(#rg)"/>
+  <!-- Subtle grid -->
+  <g stroke="#60a5fa" stroke-opacity="0.07" stroke-width="1">
+    <path d="M80 40V360M160 40V360M240 40V360M320 40V360M400 40V360M480 40V360M560 40V360"/>
+    <path d="M40 100H600M40 180H600M40 260H600M40 340H600"/>
+  </g>
+  <!-- Bottom glowing blue/violet wireframe wave -->
+  <g fill="none" stroke="url(#rwave)">
+    <path d="M20 335 Q180 282, 340 340 T620 308" stroke-width="2"/>
+    <path d="M20 350 Q180 300, 340 354 T620 324" stroke-width="1.2" stroke-opacity="0.65"/>
+    <path d="M20 364 Q180 318, 340 368 T620 340" stroke-width="0.9" stroke-opacity="0.38"/>
+  </g>
+  <!-- Layered glowing cyan-to-purple mushroom cap swirl (inspired by official ReiShI art) -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M276 286 C276 244, 294 226, 250 196 C210 168, 224 102, 314 96 C406 90, 444 156, 408 202 C376 242, 318 228, 304 286" stroke="url(#rmush)" stroke-width="4.2"/>
+    <path d="M248 182 C230 144, 266 116, 326 116 C386 116, 412 160, 384 194 C362 220, 324 214, 304 246" stroke="#a5f3fc" stroke-opacity="0.72" stroke-width="2.2"/>
+    <path d="M268 180 C262 152, 290 136, 330 138 C368 140, 384 166, 364 190 C348 208, 324 206, 306 226" stroke="#c4b5fd" stroke-opacity="0.75" stroke-width="1.8"/>
+    <path d="M286 178 C286 160, 306 154, 330 156 C350 158, 358 174, 346 186" stroke="#ffffff" stroke-opacity="0.82" stroke-width="1.4"/>
+  </g>
+  <circle cx="290" cy="276" r="5" fill="#67e8f9"/>
+  <circle cx="408" cy="186" r="4.5" fill="#e9d5ff"/>
+</svg>

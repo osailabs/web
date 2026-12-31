@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 220" role="img" aria-label="Line art showing growth from one 3-GPU rig to three pooled rigs to a proposed 1.5 MW rack row planned for 1,000 GPUs in Gillette">
+  <defs>
+    <linearGradient id="stline" x1="0%" y1="50%" x2="100%" y2="50%">
+      <stop offset="0%" stop-color="#60a5fa" stop-opacity="0.5"/>
+      <stop offset="50%" stop-color="#93c5fd" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.95"/>
+    </linearGradient>
+    <radialGradient id="stglow" cx="80%" cy="50%" r="42%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050812" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="880" height="220" rx="14" fill="#060a14"/>
+  <rect width="880" height="220" rx="14" fill="url(#stglow)"/>
+
+  <path d="M178 106 H274" stroke="url(#stline)" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <path d="M498 106 H584" stroke="url(#stline)" stroke-width="1.6" stroke-dasharray="4 5"/>
+  <polygon points="274,102 282,106 274,110" fill="#93c5fd"/>
+  <polygon points="584,102 592,106 584,110" fill="#dbeafe"/>
+
+  <!-- Stage 1: Single rig (3 GPUs) -->
+  <g transform="translate(64, 54)">
+    <rect x="0" y="0" width="96" height="104" rx="10" fill="#0a1226" stroke="#60a5fa" stroke-width="1.6"/>
+    <rect x="14" y="18" width="68" height="16" rx="3" fill="#1e3a8a" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2"/>
+    <rect x="14" y="44" width="68" height="16" rx="3" fill="#1e3a8a" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2"/>
+    <rect x="14" y="70" width="68" height="16" rx="3" fill="#1e3a8a" fill-opacity="0.55" stroke="#93c5fd" stroke-width="1.2"/>
+    <circle cx="72" cy="26" r="2.5" fill="#bfdbfe"/>
+    <circle cx="72" cy="52" r="2.5" fill="#bfdbfe"/>
+    <circle cx="72" cy="78" r="2.5" fill="#bfdbfe"/>
+    <text x="48" y="130" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">1 RIG · 3 GPUS</text>
+  </g>
+
+  <!-- Stage 2: Three pooled rigs -->
+  <g transform="translate(298, 46)">
+    <g stroke="#60a5fa" stroke-opacity="0.5" stroke-width="1.2">
+      <path d="M56 32 H128 M56 60 H128 M56 88 H128"/>
+    </g>
+    <rect x="0" y="14" width="54" height="92" rx="8" fill="#0a1226" stroke="#60a5fa" stroke-width="1.5"/>
+    <rect x="66" y="6" width="54" height="100" rx="8" fill="#0c1730" stroke="#93c5fd" stroke-width="1.7"/>
+    <rect x="132" y="14" width="54" height="92" rx="8" fill="#0a1226" stroke="#60a5fa" stroke-width="1.5"/>
+    <g fill="#60a5fa" fill-opacity="0.65">
+      <rect x="10" y="30" width="34" height="9" rx="2"/><rect x="10" y="48" width="34" height="9" rx="2"/><rect x="10" y="66" width="34" height="9" rx="2"/>
+      <rect x="76" y="24" width="34" height="9" rx="2"/><rect x="76" y="44" width="34" height="9" rx="2"/><rect x="76" y="64" width="34" height="9" rx="2"/>
+      <rect x="142" y="30" width="34" height="9" rx="2"/><rect x="142" y="48" width="34" height="9" rx="2"/><rect x="142" y="66" width="34" height="9" rx="2"/>
+    </g>
+    <text x="93" y="138" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11">3 POOLED RIGS</text>
+  </g>
+
+  <!-- Stage 3: Proposed 1.5 MW / 1,000-GPU rack row -->
+  <g transform="translate(608, 34)">
+    <g fill="#0b152c" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 2">
+      <rect x="0" y="14" width="32" height="108" rx="5"/>
+      <rect x="40" y="10" width="32" height="112" rx="5"/>
+      <rect x="80" y="6" width="32" height="116" rx="5" stroke="#dbeafe" stroke-width="1.7"/>
+      <rect x="120" y="10" width="32" height="112" rx="5"/>
+      <rect x="160" y="14" width="32" height="108" rx="5"/>
+      <rect x="200" y="18" width="32" height="104" rx="5"/>
+    </g>
+    <g stroke="#60a5fa" stroke-width="1.4" stroke-opacity="0.75">
+      <path d="M7 30H25M7 44H25M7 58H25M7 72H25M7 86H25M7 100H25"/>
+      <path d="M47 26H65M47 40H65M47 54H65M47 68H65M47 82H65M47 96H65"/>
+      <path d="M87 22H105M87 36H105M87 50H105M87 64H105M87 78H105M87 92H105" stroke="#ffffff"/>
+      <path d="M127 26H145M127 40H145M127 54H145M127 68H145M127 82H145M127 96H145"/>
+      <path d="M167 30H185M167 44H185M167 58H185M167 72H185M167 86H185M167 100H185"/>
+      <path d="M207 34H225M207 48H225M207 62H225M207 76H225M207 90H225M207 104H225"/>
+    </g>
+    <text x="116" y="150" text-anchor="middle" fill="#e2e8f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5">PROPOSED 1.5 MW · 1,000 GPUS</text>
+  </g>
+</svg>
